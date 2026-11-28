@@ -1,0 +1,20 @@
+{
+  "name": "voxel-cartoon-reel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D voxel cartoon dialogue reels (you + an AI block buddy) rendered from code with Three.js, voiced with ElevenLabs.",
+  "type": "module",
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "voices": "node scripts/tts.mjs voices",
+    "tts": "node scripts/tts.mjs",
+    "sounds": "node scripts/sounds.mjs",
+    "audio": "node scripts/build-audio.mjs",
+    "stills": "node scripts/render.mjs stills",
+    "video": "node scripts/render.mjs sfx && node scripts/render.mjs video && node scripts/mix.mjs",
+    "thumb": "node scripts/render.mjs thumb"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

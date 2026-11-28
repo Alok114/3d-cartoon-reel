@@ -1,0 +1,9 @@
+node_modules/
+build/*
+!build/.gitkeep
+out/
+.env
+audio/lines/*
+!audio/lines/.gitkeep
+audio/*.wav
+thumbnail.jpg
