@@ -25,13 +25,17 @@ const R = readReel();
 const V = R.voice || {};
 const ids = { A: V.you, C: V.buddy };
 if (!ids.A || !ids.C) { console.error('Set voice.you and voice.buddy (voice ids) in reel.json. Run: node scripts/tts.mjs voices'); process.exit(2); }
-const MODELS = [...new Set([V.model, 'eleven_v3', 'eleven_multilingual_v2'].filter(Boolean))];
+const MODELS = [...new Set([V.model, 'eleven_v4', 'eleven_v3', 'eleven_multilingual_v2'].filter(Boolean))];
 const only = process.argv.slice(2).map(Number).filter(n => !isNaN(n));
 fs.mkdirSync(p('audio/lines'), { recursive: true });
 
-async function speak(text, voice, model) {
+const STYLE = V.tag ?? '[confident, fast-paced, energetic explainer tone]';
+async function speak(raw, voice, model, tag) {
+  // expressive models (v3/v4) take audio tags: a style tag + the line's emotion keep the delivery energetic
+  const expressive = /v3|v4/.test(model);
+  const text = expressive ? `${STYLE} ${tag ? `[${tag}] ` : ''}${raw}`.trim() : raw.replace(/\[[^\]]*\]/g, '').trim();
   const body = { text, model_id: model };
-  if (!/v3/.test(model)) body.voice_settings = { stability: V.stability ?? .4, similarity_boost: .8, style: V.style ?? .35, use_speaker_boost: true };
+  if (!expressive) body.voice_settings = { stability: V.stability ?? .4, similarity_boost: .8, style: V.style ?? .35, use_speaker_boost: true };
   let r = await fetch(`${API}/text-to-speech/${voice}/with-timestamps?output_format=mp3_44100_128`, { method: 'POST', headers: H, body: JSON.stringify(body) });
   if (r.ok) { const j = await r.json(); return { mp3: Buffer.from(j.audio_base64, 'base64'), align: j.alignment || j.normalized_alignment }; }
   const err = await r.text();
@@ -45,12 +49,12 @@ async function speak(text, voice, model) {
 let model = null;
 for (const [i, line] of R.lines.entries()) {
   if (only.length && !only.includes(i)) continue;
-  const nn = String(i).padStart(2, '0'), stamp = `${line.sp}|${line.text}|${ids[line.sp]}`;
+  const nn = String(i).padStart(2, '0'), stamp = `${line.sp}|${line.tag || ''}|${line.text}|${ids[line.sp]}`;
   const txt = p(`audio/lines/${nn}.txt`);
   if (!only.length && fs.existsSync(txt) && fs.readFileSync(txt, 'utf8') === stamp && fs.existsSync(p(`audio/lines/${nn}.mp3`))) { console.log(nn, 'cached'); continue; }
   let res = null;
   for (const m of model ? [model] : MODELS) {
-    try { res = await speak(line.text, ids[line.sp], m); model = m; break; }
+    try { res = await speak(line.text, ids[line.sp], m, line.tag); model = m; break; }
     catch (e) { if (e.fatal) { console.error('ElevenLabs refused:', e.message); process.exit(1); } console.warn(`  model ${m} failed: ${e.message}`); }
   }
   if (!res) { console.error('Could not generate line', i); process.exit(1); }

@@ -4,51 +4,220 @@
   "keyword": "CLAUDE",
   "handle": "@yourhandle",
   "disclaimer": "Not affiliated with Anthropic",
-  "highlight": ["Claude", "free", "code", "voices", "script", "laptop", "money", "3D"],
+  "highlight": [
+    "Claude",
+    "free",
+    "code",
+    "voices",
+    "script",
+    "laptop",
+    "money",
+    "3D"
+  ],
   "steps": 5,
-
-  "you":   { "name": "YOU", "skin": "#a8714d", "hair": "#141012", "shirt": "#1c1c22", "pants": "#2b3552", "shoes": "#f2f2f2",
-             "beard": true, "glasses": false, "longHair": false },
-  "buddy": { "name": "CLAUDE", "color": "#d97757" },
-  "theme": { "bg1": "#262c86", "bg2": "#141a5a", "bg3": "#0b0f36", "floor": "#151a52", "grid": "#5a66ff", "grid2": "#3a46c8", "fog": "#10154a", "accent": "#ffd60a" },
-
-  "voice": { "you": "PUT_VOICE_ID", "buddy": "PUT_VOICE_ID", "model": "eleven_v3", "tempo": 1.1, "gap": 0.1 },
-  "mix":   { "music": 0.22, "sfx": 0.5 },
-
+  "you": {
+    "name": "YOU",
+    "skin": "#a8714d",
+    "hair": "#141012",
+    "shirt": "#1c1c22",
+    "pants": "#2b3552",
+    "shoes": "#f2f2f2",
+    "beard": true,
+    "glasses": false,
+    "longHair": false
+  },
+  "buddy": {
+    "name": "CLAUDE",
+    "color": "#d97757"
+  },
+  "theme": {
+    "bg1": "#262c86",
+    "bg2": "#141a5a",
+    "bg3": "#0b0f36",
+    "floor": "#151a52",
+    "grid": "#5a66ff",
+    "grid2": "#3a46c8",
+    "fog": "#10154a",
+    "accent": "#ffd60a"
+  },
+  "voice": {
+    "you": "PUT_VOICE_ID",
+    "buddy": "PUT_VOICE_ID",
+    "model": "eleven_v4",
+    "tempo": 1.1,
+    "gap": 0.1
+  },
+  "mix": {
+    "music": 0.22,
+    "sfx": 0.5
+  },
   "hook": {
     "phones": [
-      { "src": "clips/proof1.mp4", "handle": "@creator_one", "sub": "3D cartoon reel", "likes": "91.4K", "shares": "3,039" },
-      { "src": "clips/proof2.mp4", "handle": "@creator_two", "sub": "3D cartoon reel", "likes": "15K", "shares": "533" }
+      {
+        "src": "clips/proof1.mp4",
+        "handle": "@creator_one",
+        "sub": "3D cartoon reel",
+        "likes": "91.4K",
+        "shares": "3,039"
+      },
+      {
+        "src": "clips/proof2.mp4",
+        "handle": "@creator_two",
+        "sub": "3D cartoon reel",
+        "likes": "15K",
+        "shares": "533"
+      }
     ],
     "stats": [
-      { "icon": "&#9829;", "value": 91.4, "decimals": 1, "suffix": "K", "label": "likes" },
-      { "icon": "&#8635;", "iconColor": "#111", "value": 3039, "label": "shares" }
+      {
+        "icon": "&#9829;",
+        "value": 91.4,
+        "decimals": 1,
+        "suffix": "K",
+        "label": "likes"
+      },
+      {
+        "icon": "&#8635;",
+        "iconColor": "#111",
+        "value": 3039,
+        "label": "shares"
+      }
     ],
     "loop": true
   },
-
-  "cta": { "line1": "COMMENT", "sub": "I'll send the <b>full guide</b><br>+ every prompt. Free." },
-
+  "cta": {
+    "line1": "COMMENT",
+    "sub": "I'll send the <b>full guide</b><br>+ every prompt. Free."
+  },
   "lines": [
-    { "sp": "A", "text": "These 3D cartoon reels are getting ninety thousand likes. Claude made them.", "chip": "Claude made <b>these</b>", "face": "excited" },
-    { "sp": "C", "text": "And people are charging money to teach it.", "chip": "People <b>sell</b> this",
-      "card": { "type": "price", "label": "Online course · 3D AI reels", "title": "Make viral 3D cartoon reels", "meta": "&#128274; Locked · 12 modules", "price": "$297" } },
-    { "sp": "A", "text": "So I'll teach you for free.", "chip": "I'll teach it <b>free</b>", "face": "happy",
-      "card": { "type": "stamp", "text": "FREE", "color": "#3ef08a", "at": 0.3 } },
-    { "sp": "C", "text": "Step one. Write one script. Who says what, line by line.", "chip": "Step 1 · <b>one script</b>", "step": 1,
-      "card": { "type": "terminal", "title": "script.txt", "text": "<span class=\"a\">YOU:</span> These reels? Claude made them.\n<span class=\"c\">CLAUDE:</span> And people charge for it." } },
-    { "sp": "C", "text": "Step two. Turn it into two voices with ElevenLabs.", "chip": "Step 2 · <b>two voices</b>", "step": 2,
-      "card": { "type": "voices", "a": "my cloned voice", "b": "library voice" } },
-    { "sp": "A", "text": "Wait, so is this an AI video?", "chip": "Step 3 · <b>???</b>", "step": 2, "face": "surprised", "buddyEyes": "open" },
-    { "sp": "C", "text": "Nope. It's code. Claude builds the whole world, block by block.", "chip": "Step 3 · <b>it's code</b>", "step": 3, "build": true,
-      "card": { "type": "terminal", "title": "scene.js · written by Claude", "text": "<span class=\"cm\">// builds the world, block by block</span>\n<span class=\"kw\">const</span> you = voxelGuy({ beard: <span class=\"kw\">true</span> });\n<span class=\"kw\">const</span> claude = blockBuddy({ color: <span class=\"s\">\"#d97757\"</span> });\nscene.add(you, claude, neonGrid());" } },
-    { "sp": "C", "text": "Step four. The mouths and captions sync to the voice by themselves.", "chip": "Step 4 · <b>auto sync</b>", "step": 4,
-      "card": { "type": "list", "title": "Auto sync · from the voice file", "items": ["Word timings|from the audio", "Mouth moves|with loudness", "Captions|word by word"] } },
-    { "sp": "C", "text": "Step five. Your laptop renders every single frame.", "chip": "Step 5 · <b>your laptop renders</b>", "step": 5,
-      "card": { "type": "counter", "label": "Rendering · on my laptop", "to": 1290, "unit": "frames", "left": "1080 × 1920 · 30 fps" } },
-    { "sp": "A", "text": "And I never touch the code?", "chip": "You never <b>touch the code</b>", "face": "think" },
-    { "sp": "C", "text": "Never. Just tell me what to change.", "shirt": "#ffc800",
-      "card": { "type": "terminal", "title": "Claude Code", "text": "> make my t-shirt yellow", "done": "✓ done" } },
-    { "sp": "A", "text": "Comment CLAUDE and I'll send you the full guide.", "chip": "Free guide &rarr; <b>comment</b>", "face": "happy" }
+    {
+      "sp": "A",
+      "text": "These 3D cartoon reels are getting ninety thousand likes. Claude made them.",
+      "chip": "Claude made <b>these</b>",
+      "face": "excited",
+      "tag": "excited"
+    },
+    {
+      "sp": "C",
+      "text": "And people are charging money to teach it.",
+      "chip": "People <b>sell</b> this",
+      "card": {
+        "type": "price",
+        "label": "Online course · 3D AI reels",
+        "title": "Make viral 3D cartoon reels",
+        "meta": "&#128274; Locked · 12 modules",
+        "price": "$297"
+      },
+      "tag": "playful"
+    },
+    {
+      "sp": "A",
+      "text": "So I'll teach you for free.",
+      "chip": "I'll teach it <b>free</b>",
+      "face": "happy",
+      "card": {
+        "type": "stamp",
+        "text": "FREE",
+        "color": "#3ef08a",
+        "at": 0.3
+      },
+      "tag": "excited"
+    },
+    {
+      "sp": "C",
+      "text": "Step one. Write one script. Who says what, line by line.",
+      "chip": "Step 1 · <b>one script</b>",
+      "step": 1,
+      "card": {
+        "type": "terminal",
+        "title": "script.txt",
+        "text": "<span class=\"a\">YOU:</span> These reels? Claude made them.\n<span class=\"c\">CLAUDE:</span> And people charge for it."
+      }
+    },
+    {
+      "sp": "C",
+      "text": "Step two. Turn it into two voices with ElevenLabs.",
+      "chip": "Step 2 · <b>two voices</b>",
+      "step": 2,
+      "card": {
+        "type": "voices",
+        "a": "my cloned voice",
+        "b": "library voice"
+      }
+    },
+    {
+      "sp": "A",
+      "text": "Wait, so is this an AI video?",
+      "chip": "Step 3 · <b>???</b>",
+      "step": 2,
+      "face": "surprised",
+      "buddyEyes": "open",
+      "tag": "surprised"
+    },
+    {
+      "sp": "C",
+      "text": "Nope. It's code. Claude builds the whole world, block by block.",
+      "chip": "Step 3 · <b>it's code</b>",
+      "step": 3,
+      "build": true,
+      "card": {
+        "type": "terminal",
+        "title": "scene.js · written by Claude",
+        "text": "<span class=\"cm\">// builds the world, block by block</span>\n<span class=\"kw\">const</span> you = voxelGuy({ beard: <span class=\"kw\">true</span> });\n<span class=\"kw\">const</span> claude = blockBuddy({ color: <span class=\"s\">\"#d97757\"</span> });\nscene.add(you, claude, neonGrid());"
+      }
+    },
+    {
+      "sp": "C",
+      "text": "Step four. The mouths and captions sync to the voice by themselves.",
+      "chip": "Step 4 · <b>auto sync</b>",
+      "step": 4,
+      "card": {
+        "type": "list",
+        "title": "Auto sync · from the voice file",
+        "items": [
+          "Word timings|from the audio",
+          "Mouth moves|with loudness",
+          "Captions|word by word"
+        ]
+      }
+    },
+    {
+      "sp": "C",
+      "text": "Step five. Your laptop renders every single frame.",
+      "chip": "Step 5 · <b>your laptop renders</b>",
+      "step": 5,
+      "card": {
+        "type": "counter",
+        "label": "Rendering · on my laptop",
+        "to": 1290,
+        "unit": "frames",
+        "left": "1080 × 1920 · 30 fps"
+      }
+    },
+    {
+      "sp": "A",
+      "text": "And I never touch the code?",
+      "chip": "You never <b>touch the code</b>",
+      "face": "think",
+      "tag": "curious"
+    },
+    {
+      "sp": "C",
+      "text": "Never. Just tell me what to change.",
+      "shirt": "#ffc800",
+      "card": {
+        "type": "terminal",
+        "title": "Claude Code",
+        "text": "> make my t-shirt yellow",
+        "done": "✓ done"
+      }
+    },
+    {
+      "sp": "A",
+      "text": "Comment CLAUDE and I'll send you the full guide.",
+      "chip": "Free guide &rarr; <b>comment</b>",
+      "face": "happy",
+      "tag": "excited"
+    }
   ]
 }

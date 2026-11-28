@@ -65,27 +65,32 @@ These are real reels from [@heyalok.ai](https://instagram.com/heyalok.ai). The f
 
 ## ⚡ Install
 
-**1. Get the skill** (one command):
+### Option 1 · Claude Desktop (no terminal, 30 seconds)
+
+1. **Download** [`3d-cartoon-reel.zip`](https://github.com/Alok114/3d-cartoon-reel/releases/latest/download/3d-cartoon-reel.zip). Keep it zipped.
+2. Open **Claude Desktop → Plugins → Upload a plugin**.
+3. **Drag the zip in** and click **Upload**.
+4. Open the **Code** tab, pick any folder, and type:
+   ```
+   make a 3D cartoon reel about <your topic>
+   ```
+
+That's it. ☕ Claude checks your computer and sets up anything missing itself.
+
+### Option 2 · Claude Code CLI
+
 ```bash
 git clone https://github.com/Alok114/3d-cartoon-reel ~/.claude/skills/3d-cartoon-reel
 ```
 
-**2. Have these on your computer** (the skill checks and tells you what's missing):
+### What it uses (Claude checks and sets these up for you)
 
-| Need | Why | Get it |
-|------|-----|--------|
-| [Claude Code](https://claude.com/claude-code) | runs the skill | CLI, desktop app or IDE |
-| Node.js 18+ | the build scripts | [nodejs.org](https://nodejs.org) |
-| ffmpeg | audio + video | `brew install ffmpeg` · `winget install ffmpeg` · `apt install ffmpeg` |
-| Google Chrome | renders the frames | [google.com/chrome](https://google.com/chrome) |
-| ElevenLabs account | the voices | [elevenlabs.io](https://elevenlabs.io) (free tier works for a test) |
-| yt-dlp *(optional)* | grabs proof clips | `brew install yt-dlp` · `pip install yt-dlp` |
-
-**3. Ask Claude:**
-```
-make a 3D cartoon reel about <your topic>
-```
-That's it. ☕
+| Need | Why |
+|------|-----|
+| [Claude Desktop](https://claude.ai/download) (Code tab) or [Claude Code](https://claude.com/claude-code) | runs the skill on your computer |
+| Node.js 18+, ffmpeg, Google Chrome | build, render and mix the video |
+| ElevenLabs account | the two voices ([elevenlabs.io](https://elevenlabs.io), the free tier works for a test) |
+| yt-dlp *(optional)* | grabs proof clips for the hook |
 
 ---
 
@@ -109,7 +114,7 @@ flowchart LR
 
 Pick one:
 
-- **API key (fully automatic, recommended).** elevenlabs.io → Profile → **API Keys** → create a key. In your reel folder create a file called `.env` with:
+- **API key (fully automatic).** elevenlabs.io → Profile → **API Keys** → create a key. In your reel folder create a file called `.env` with:
   ```
   ELEVENLABS_API_KEY=your_key_here
   ```
@@ -161,7 +166,8 @@ Everything lives in one file, `reel.json` ([reference](references/reel-json.md))
 │   ├── reel.json             ← example reel
 │   ├── scripts/
 │   │   ├── doctor.mjs        ← checks your setup
-│   │   ├── tts.mjs           ← ElevenLabs voices + word timings
+│   │   ├── tts.mjs           ← ElevenLabs voices (energetic tags) + word timings
+│   │   ├── split-take.mjs    ← cuts one energetic take into lines
 │   │   ├── build-audio.mjs   ← trims, speeds up, syncs captions & mouths
 │   │   ├── sounds.mjs        ← SFX kit + music bed
 │   │   ├── render.mjs        ← stills, contact sheet, video, thumbnail

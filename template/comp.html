@@ -452,7 +452,7 @@ const PH = (HK.phones || []).slice(0, 3);
 const HOOK_END = L[Math.min(lastI, HK.lines ? HK.lines - 1 : 0)].end + .1;
 const vids = [];
 const LAY = PH.length === 3
-  ? { w: 310, h: 551, top: 250, pos: [[30, -6, 30], [385, 0, 0], [740, 6, 30]], pill: 860 }
+  ? { w: 336, h: 597, top: 240, pos: [[16, -6, 34], [372, 0, 0], [728, 6, 34]], pill: 905 }
   : PH.length === 2 ? { w: 400, h: 711, top: 230, pos: [[70, -6, 20], [610, 5, 0]], pill: 905 }
   : { w: 470, h: 835, top: 220, pos: [[305, 0, 0]], pill: 1010 };
 PH.forEach((p, i) => {

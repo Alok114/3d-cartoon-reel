@@ -19,7 +19,8 @@ Everything the reel shows comes from `reel.json`. `build-audio.mjs` copies it in
   "theme": { "bg1": "#262c86", "bg2": "#141a5a", "bg3": "#0b0f36", "floor": "#151a52", "grid": "#5a66ff",
              "grid2": "#3a46c8", "fog": "#10154a", "accent": "#ffd60a", "bokeh": true },
 
-  "voice": { "you": "<voice id>", "buddy": "<voice id>", "model": "eleven_v3", "tempo": 1.1, "gap": 0.1 },
+  "voice": { "you": "<voice id>", "buddy": "<voice id>", "model": "eleven_v4", "tempo": 1.1, "gap": 0.1,
+             "tag": "[confident, fast-paced, energetic explainer tone]" },   // style tag put before every line
   "mix":   { "music": 0.22, "sfx": 0.5 },
 
   "hook": {
@@ -41,6 +42,7 @@ Skin tone ideas: `#f1c7a5` light, `#d9a57a` medium-light, `#a8714d` medium, `#7a
 { "sp": "A" | "C",          // A = YOU, C = buddy
   "text": "Step two. …",     // exactly what is spoken
   "chip": "Step 2 · <b>two voices</b>", "step": 2,
+  "tag": "excited",          // voice emotion tag for this line (excited, surprised, playful, curious…), v3/v4 models
   "face": "excited",         // YOU: neutral happy excited surprised sad annoyed think (persists until changed)
   "buddyEyes": "open",       // buddy surprised eyes for this line
   "shot": "closeC",          // optional override: hook wide wide2 closeA closeC lowC build cta

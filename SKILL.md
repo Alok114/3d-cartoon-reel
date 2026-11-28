@@ -11,11 +11,11 @@ You make a finished MP4 reel: a voxel version of the user and a Claude-orange bl
 
 ## 0. Before anything: set up and connect ElevenLabs
 
-1. Copy the template into a new project folder in the user's working directory and install:
+1. You run every command yourself; the user never has to open a terminal. Copy the `template/` folder that sits next to this SKILL.md (the skill's base directory, wherever it was installed: uploaded in Claude Desktop, or cloned into `~/.claude/skills/3d-cartoon-reel`) into a new project folder in the user's working directory, then install and check:
    ```bash
-   cp -R ~/.claude/skills/3d-cartoon-reel/template ./reel-<topic-slug> && cd ./reel-<topic-slug> && npm install && node scripts/doctor.mjs
+   cp -R "<skill base dir>/template" ./reel-<topic-slug> && cd ./reel-<topic-slug> && npm install && node scripts/doctor.mjs
    ```
-   Fix every ❌ that `doctor` prints (it gives the install command for ffmpeg / Chrome / Node per OS). Ask before installing anything system-wide.
+   Fix every ❌ that `doctor` prints (it gives the install command for ffmpeg / Chrome / Node per OS). Ask before installing anything system-wide. If you have no shell or local filesystem at all (plain chat), tell the user this skill needs the **Code** tab of Claude Desktop (or Claude Code) because it renders video on their computer.
 2. **Audio needs ElevenLabs.** Check, in this order:
    - **API key route (best, fully automatic):** `doctor` shows ✅ for the key. If not, ask the user:
      > "To make the voices, music and sound effects I need your ElevenLabs account. Easiest: open elevenlabs.io → your profile → **API Keys** → create one, then make a file called `.env` in `<project path>` containing `ELEVENLABS_API_KEY=your_key`. Tell me when it's saved."
@@ -41,6 +41,23 @@ Read `references/assets.md`. In short:
 - Never invent numbers. If a stat can't be verified, leave the stat pill out.
 - Never claim a creator used a tool unless that creator says so publicly.
 
+## 2b. The hook: the first 3 seconds must POP
+
+This is the most important part of the reel, and it's what made the originals go viral.
+- **Proof reels play in phone cards ABOVE the characters' heads** for the first ~3–4 s, with a white stat pill under them (real likes / views / subscribers). Use 3 cards when you have 3 clips, otherwise 2. They come back in the last second so the reel loops.
+- **The clips must be bright, colorful, full-frame footage**: a colorful 3D character, a sunny scene, a vivid result, the tool's output at its best. The scene behind the characters is dark navy, so the phones are the only colour on screen and must jump out.
+- **Never** put dark, mostly-navy footage, a screen recording of a dark UI, or a shrunken copy of another voxel reel in the phones. It reads as "nothing happening" and people scroll.
+- Start each clip on its most colorful, most moving moment (`ffmpeg -ss <best second>`), not on a title card or a black frame. Check the hook frame in the stills before rendering. If it isn't the most colorful frame of the reel, swap the clips.
+- If the clips show other creators' work, credit their real handle on the card and word the line honestly ("reels like these", not "my reels").
+
+## 2c. Be creative, not template-y
+
+Each reel needs its own idea. Before writing, decide:
+- **One visual twist for this topic.** Give the character an outfit for the topic (chef apron, graduation gown, hoodie), use a `theme` colour mood that fits (sunset orange for money, green for growth, red for urgent news), make the shirt colour change on a punchline, add a stamp that lands a joke ("SCAM?", "FREE", "$0").
+- **Cards that show, not tell.** Turn every step into something visible: a typing prompt with the real prompt, a price getting crossed out, a counter racing up, a real screenshot. If a line has nothing to show, give it a reaction face instead.
+- **A naive YOU, a confident buddy.** The fun comes from YOU being surprised or doubtful ("wait, that's free?") and the buddy snapping back. Write at least one line that makes people smile.
+- **Your own words.** Never copy another reel's script; copy the idea and the edit rhythm only.
+
 ## 3. Write the script (then get approval)
 
 Read `references/script-formula.md` and follow it exactly. You write `reel.json` (schema: `references/reel-json.md`):
@@ -53,14 +70,34 @@ Read `references/script-formula.md` and follow it exactly. You write `reel.json`
 
 Show the user the script as a simple YOU/CLAUDE table and wait for "ok" (small edits are fine to apply directly).
 
-## 4. Make the voices
+## 4. Make the voices (energetic, never flat)
+
+The voices must sound **excited and fast**, like a friend who can't wait to show you something. Flat, sleepy delivery kills these reels. Two rules make the difference:
+- Use an expressive model (`eleven_v4`, or `eleven_v3`) with the style tag `[confident, fast-paced, energetic explainer tone]` plus one emotion tag per line (`[excited]`, `[surprised]`, `[playful]`, `[curious]`). Put a per-line tag in reel.json as `"tag": "excited"`.
+- Prefer **one take per speaker** with all of that speaker's lines, separated by blank lines. Short single-line takes tend to come out lazy and low.
 
 **A. API key route**
 ```bash
 node scripts/tts.mjs voices        # pick ids → put them in reel.json voice.you / voice.buddy
-node scripts/tts.mjs               # one mp3 + word timestamps per line in audio/lines/
+node scripts/tts.mjs               # per-line takes with the style + emotion tags and word timestamps
 ```
-**B. Connector route** (no API key): for each line `i`, call the ElevenLabs speech tool with that line's text, the chosen voice id (only from the voice-list tool or the user), model `eleven_v4` (or the newest offered), `generations_count: 1`, all on one flow (`creative_create_flow` first; fire all lines in parallel). Each result lists `pending[].generation_id`: keep them in line order. Then call `creative_get_generations` (up to 4 ids per call) to get each `full_res_url` and download it with curl to `audio/lines/NN.mp3` (NN = two-digit line index, `00`, `01`, …). Word timings are estimated automatically from the audio.
+**B. Connector route** (no API key):
+1. `creative_create_flow` once. Then, for each speaker, one `creative_generate_speech` call (`generations_count: 1`, model `eleven_v4` or the newest expressive one, voice id only from `creative_list_voices` or the user) with text like:
+   ```
+   [confident, fast-paced, energetic explainer tone] [excited] First line of this speaker!
+
+   [playful] Their second line.
+
+   [surprised] Wait. Their third line?
+   ```
+2. Take the `pending[].generation_id` from each result, call `creative_get_generations` for the `full_res_url`, and download with curl to `audio/you_take.mp3` / `audio/buddy_take.mp3`.
+3. Split each take into its lines:
+   ```bash
+   node scripts/split-take.mjs A audio/you_take.mp3
+   node scripts/split-take.mjs C audio/buddy_take.mp3
+   ```
+   It prints every pause it found and where it cut. Check each part's length against its text (about 0.07 s per character after the cut). If a cut is wrong (a line with a sentence break inside), rerun with `--cuts t1,t2,…` using the printed pause times.
+   If a take can't be split cleanly, generate that speaker's lines one per call instead (same tags), saved straight to `audio/lines/NN.mp3`.
 
 Then:
 ```bash
@@ -68,7 +105,7 @@ node scripts/build-audio.mjs       # trims, speeds 1.1×, loudness-matches, join
 node scripts/sounds.mjs            # free synthesized SFX + music bed (offline)
 node scripts/sounds.mjs --eleven   # optional: ElevenLabs SFX + music instead (API key route)
 ```
-Check the printed word lines: each line's words must match the script. If a line sounds wrong, regenerate just that line (`node scripts/tts.mjs 4`, or one connector call) and rerun build-audio.
+Check the printed word lines: each line's words must match the script. If a line sounds wrong or flat, regenerate just that line with a stronger tag (`node scripts/tts.mjs 4`, or one connector call) and rerun build-audio. If the user says their voice sounds lazy or low, regenerate their speaker as one energetic take; don't just turn the volume up.
 
 ## 5. Look before you render
 
